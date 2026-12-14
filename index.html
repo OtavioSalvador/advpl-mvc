@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="description" content="28 aulas em vídeo de ADVPL e MVC: do básico (instalação do TDS, variáveis, funções) ao MVC (Modelo 1, 2, 3 e X, MarkBrowse, pontos de entrada).">
+<meta name="theme-color" content="#051cfa">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ADVPL &amp; MVC — Vídeos">
+<meta property="og:description" content="28 aulas em vídeo de ADVPL e MVC, do básico ao MVC.">
+<meta property="og:image" content="https://i.ytimg.com/vi/R3yjwYMkAhA/hqdefault.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<title>ADVPL &amp; MVC — Vídeos</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23051cfa'/%3E%3Cpath d='M26 20l18 12-18 12z' fill='white'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --azul:#051cfa; --azul-escuro:#03127a; --fundo:#dddddd; --cartao:#ffffff;
+    --texto:#1a1a1a; --suave:#555; --borda:#b9b9b9; --sombra:0 2px 10px rgba(0,0,0,.18);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--fundo);color:var(--texto)}
+  .topo{
+    display:flex;align-items:center;gap:18px;flex-wrap:wrap;
+    background:linear-gradient(135deg,var(--azul),var(--azul-escuro));
+    color:#fff;padding:22px clamp(16px,4vw,44px);
+  }
+  .logo{
+    display:flex;align-items:center;justify-content:center;flex:0 0 auto;
+    width:150px;height:92px;border-radius:8px;background:rgba(255,255,255,.14);
+    border:2px solid rgba(255,255,255,.55);font-family:"Courier New",monospace;
+    font-size:30px;font-weight:bold;letter-spacing:1px;text-shadow:2px 3px 6px rgba(0,0,0,.55);
+  }
+  .letreiro{font-size:clamp(32px,6vw,52px);font-weight:bold;text-shadow:2px 4px 8px rgba(0,0,0,.65);line-height:1.05}
+  .subtitulo{margin-top:6px;font-size:15px;opacity:.92}
+  .barra{
+    display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+    padding:16px clamp(16px,4vw,44px) 4px;
+  }
+  .busca{
+    flex:1 1 260px;max-width:520px;padding:11px 14px;font-size:16px;
+    border:2px solid var(--borda);border-radius:8px;background:#fff;color:var(--texto);
+  }
+  .busca:focus{outline:3px solid rgba(5,28,250,.35);border-color:var(--azul)}
+  .contador{font-size:14px;color:var(--suave);font-weight:bold}
+  .aviso{
+    display:none;margin:14px clamp(16px,4vw,44px) 0;padding:13px 16px;
+    background:#fff8d6;border:2px solid #d9b400;border-radius:8px;font-size:15px;line-height:1.45;
+  }
+  .aviso.visivel{display:block}
+  .container{
+    display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));
+    gap:20px;padding:20px clamp(16px,4vw,44px) 34px;
+  }
+  .cartao{
+    background:var(--cartao);border:2px solid #000;border-radius:8px;overflow:hidden;
+    box-shadow:var(--sombra);display:flex;flex-direction:column;
+  }
+  .video{position:relative;aspect-ratio:16/9;background:#000}
+  .video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .capa{
+    position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;cursor:pointer;background:#000;
+  }
+  .capa img{width:100%;height:100%;object-fit:cover;display:block}
+  .play{
+    position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+    width:68px;height:48px;border-radius:12px;background:rgba(220,0,0,.92);
+    display:flex;align-items:center;justify-content:center;transition:transform .15s ease,background .15s ease;
+  }
+  .play::after{content:"";border-left:20px solid #fff;border-top:12px solid transparent;border-bottom:12px solid transparent;margin-left:5px}
+  .capa:hover .play,.capa:focus-visible .play{background:#f00;transform:translate(-50%,-50%) scale(1.07)}
+  .capa:focus-visible{outline:4px solid var(--azul);outline-offset:-4px}
+  .info{padding:12px 14px 14px;display:flex;flex-direction:column;gap:8px;flex:1}
+  .texto{font-size:15px;font-weight:bold;line-height:1.35}
+  .abrir{margin-top:auto;font-size:13px;font-weight:bold;color:var(--azul);text-decoration:none}
+  .abrir:hover{text-decoration:underline}
+  .vazio{display:none;padding:10px clamp(16px,4vw,44px) 34px;font-size:16px;color:var(--suave)}
+  footer{
+    background:var(--azul);color:#fff;text-align:center;padding:18px 16px 22px;font-size:14px;
+  }
+  @media (max-width:560px){
+    .topo{justify-content:center;text-align:center}
+    .logo{width:128px;height:78px;font-size:26px}
+  }
+</style>
+</head>
+<body>
+<header class="topo">
+  <div class="logo" aria-hidden="true">&lt;/&gt;</div>
+  <div>
+    <div class="letreiro">ADVPL &amp; MVC</div>
+    <div class="subtitulo">28 aulas em vídeo — do básico ao MVC</div>
+  </div>
+</header>
+
+<div class="barra">
+  <input class="busca" id="busca" type="search" placeholder="Buscar aula… (ex.: MVC, RecLock, SQL)" aria-label="Buscar aula">
+  <span class="contador" id="contador"></span>
+</div>
+
+<p class="aviso" id="avisoLocal">
+  <strong>Você abriu o arquivo direto do computador.</strong>
+  O YouTube não deixa mais o vídeo tocar dentro de páginas abertas assim (erro 153),
+  então, ao clicar numa aula, ela abre no YouTube em uma nova aba.
+  Para assistir <strong>dentro desta página</strong>, feche esta aba e abra pelo
+  <strong>ABRIR-ADVPL.bat</strong> que acompanha esta versão.
+</p>
+
+<main class="container" id="grade"></main>
+<p class="vazio" id="vazio">Nenhuma aula encontrada para essa busca.</p>
+
+<footer>
+  <p>Copyright &copy; 2018 — by Otavio Salvatori</p>
+</footer>
+
+<script>
+"use strict";
+var VIDEOS = [
+  {
+    "id": "vKBa8IQAMRo",
+    "titulo": "AdvPL 001 - Instalação e Configuração do TDS"
+  },
+  {
+    "id": "jWQKdgait5o",
+    "titulo": "AdvPL 002 - Conceitos Básicos"
+  },
+  {
+    "id": "1crVmrwuGXg",
+    "titulo": "AdvPL 003 - Variáveis e Constantes"
+  },
+  {
+    "id": "4GqY1wg4z-M",
+    "titulo": "AdvPL 004 - Escopo de Variáveis"
+  },
+  {
+    "id": "Ug2CPG-8nHM",
+    "titulo": "AdvPL 005 - Operadores"
+  },
+  {
+    "id": "jYYDKU5OmEA",
+    "titulo": "AdvPL 006 - Laços de Repetição e Testes"
+  },
+  {
+    "id": "Wp7gnGnZEWQ",
+    "titulo": "AdvPL 007 - Tipos de Funções"
+  },
+  {
+    "id": "0oQzMjGYIqk",
+    "titulo": "AdvPL 008 - Manipulação de Banco de dados"
+  },
+  {
+    "id": "Iceuz3Awx58",
+    "titulo": "AdvPL 009 - Utilizando Índices e Posicionamento"
+  },
+  {
+    "id": "aMCYKcybh6Y",
+    "titulo": "AdvPL 010 - Gravação de Registros via RecLock"
+  },
+  {
+    "id": "YakaAUwMSIY",
+    "titulo": "AdvPL 011 - Gravação de Registros via MsExecAuto"
+  },
+  {
+    "id": "WMJ5U1_ZRZk",
+    "titulo": "AdvPL 012 - Consultas SQL"
+  },
+  {
+    "id": "GagEQrqXrUk",
+    "titulo": "AdvPL 013 - Como debugar um fonte no TDS"
+  },
+  {
+    "id": "V1ItsB1XhNo",
+    "titulo": "AdvPL 014 - Como aplicar e ou gerar uma Patch no TDS"
+  },
+  {
+    "id": "T7zrogp9UMs",
+    "titulo": "AdvPL 015 - Orientação à Objetos.MP4"
+  },
+  {
+    "id": "AW2hIrR5YwA",
+    "titulo": "AdvPL 016 - Utilizando Pontos de Entrada"
+  },
+  {
+    "id": "R3yjwYMkAhA",
+    "titulo": "AdvPL 017 - MVC"
+  },
+  {
+    "id": "03fZSQpR3Rs",
+    "titulo": "AdvPL 018 - Modelo 1 em MVC"
+  },
+  {
+    "id": "iG1WClMfMiQ",
+    "titulo": "AdvPL 019 - Validações em MVC"
+  },
+  {
+    "id": "Q7AU8YA0Gkc",
+    "titulo": "AdvPL 020 - Modelo 3 em MVC"
+  },
+  {
+    "id": "QorLoGaxZjU",
+    "titulo": "AdvPL 021 - Modelo X em MVC"
+  },
+  {
+    "id": "9LIWGxY3jt0",
+    "titulo": "AdvPL 022 - MarkBrowse em MVC"
+  },
+  {
+    "id": "zllJDc6F9Ic",
+    "titulo": "AdvPL 023 - Pontos de Entrada em MVC"
+  },
+  {
+    "id": "fRwZ1nXvcKA",
+    "titulo": "AdvPL 024 - Rotinas automáticas em MVC"
+  },
+  {
+    "id": "JbcbfkiuBdU",
+    "titulo": "AdvPL 025 - Modelo 2 em MVC"
+  },
+  {
+    "id": "dG9RMEo-WhQ",
+    "titulo": "AdvPL 026 - Temporária em MVC"
+  },
+  {
+    "id": "8l878dWLWgc",
+    "titulo": "AdvPL 027 - Cópia em MVC"
+  },
+  {
+    "id": "VibUsdVyEuc",
+    "titulo": "AdvPL 028 - Abas em MVC"
+  }
+];
+
+// O player incorporado do YouTube exige saber de qual site ele foi chamado
+// (cabecalho Referer). Pagina aberta com dois cliques (file://) nao tem
+// endereco web para informar e o YouTube responde com o erro 153.
+// Servida por http/https (site ou servidor local), a incorporacao funciona.
+var incorporavel = location.protocol === "http:" || location.protocol === "https:";
+
+var grade = document.getElementById("grade");
+var busca = document.getElementById("busca");
+var contador = document.getElementById("contador");
+var vazio = document.getElementById("vazio");
+var tocando = null;
+
+if (!incorporavel) document.getElementById("avisoLocal").classList.add("visivel");
+
+function normalizar(s) {
+  return s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+}
+
+function montarCapa(cartao, video) {
+  var caixa = cartao.querySelector(".video");
+  caixa.innerHTML = "";
+  var botao = document.createElement("button");
+  botao.type = "button";
+  botao.className = "capa";
+  botao.setAttribute("aria-label", "Assistir: " + video.titulo);
+  var img = document.createElement("img");
+  img.src = "https://i.ytimg.com/vi/" + video.id + "/mqdefault.jpg";
+  img.alt = "";
+  img.loading = "lazy";
+  var play = document.createElement("span");
+  play.className = "play";
+  play.setAttribute("aria-hidden", "true");
+  botao.appendChild(img);
+  botao.appendChild(play);
+  botao.addEventListener("click", function () { assistir(cartao, video); });
+  caixa.appendChild(botao);
+}
+
+function assistir(cartao, video) {
+  if (!incorporavel) {
+    window.open("https://www.youtube.com/watch?v=" + video.id, "_blank", "noopener");
+    return;
+  }
+  if (tocando && tocando.cartao !== cartao) montarCapa(tocando.cartao, tocando.video);
+  var caixa = cartao.querySelector(".video");
+  caixa.innerHTML = "";
+  var iframe = document.createElement("iframe");
+  iframe.src = "https://www.youtube.com/embed/" + video.id + "?autoplay=1&rel=0";
+  iframe.title = video.titulo;
+  iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+  iframe.referrerPolicy = "strict-origin-when-cross-origin";
+  iframe.allowFullscreen = true;
+  caixa.appendChild(iframe);
+  tocando = { cartao: cartao, video: video };
+}
+
+function renderizar() {
+  var termo = normalizar(busca.value.trim());
+  var visiveis = VIDEOS.filter(function (v) {
+    return !termo || normalizar(v.titulo).indexOf(termo) !== -1;
+  });
+  grade.innerHTML = "";
+  tocando = null;
+  visiveis.forEach(function (video) {
+    var cartao = document.createElement("article");
+    cartao.className = "cartao";
+    var caixa = document.createElement("div");
+    caixa.className = "video";
+    var info = document.createElement("div");
+    info.className = "info";
+    var titulo = document.createElement("div");
+    titulo.className = "texto";
+    titulo.textContent = video.titulo;
+    var abrir = document.createElement("a");
+    abrir.className = "abrir";
+    abrir.href = "https://www.youtube.com/watch?v=" + video.id;
+    abrir.target = "_blank";
+    abrir.rel = "noopener";
+    abrir.textContent = "Abrir no YouTube ↗";
+    info.appendChild(titulo);
+    info.appendChild(abrir);
+    cartao.appendChild(caixa);
+    cartao.appendChild(info);
+    montarCapa(cartao, video);
+    grade.appendChild(cartao);
+  });
+  contador.textContent = visiveis.length === VIDEOS.length
+    ? VIDEOS.length + " aulas"
+    : visiveis.length + " de " + VIDEOS.length + " aulas";
+  vazio.style.display = visiveis.length ? "none" : "block";
+}
+
+busca.addEventListener("input", renderizar);
+renderizar();
+</script>
+</body>
+</html>
